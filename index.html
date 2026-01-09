@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My first three.js app</title>
+    <style>
+        body { margin: 0; }
+    </style>
+    <script src="shaders.js" defer></script>
+    <link rel="shortcut icon" href="#">
+    <style>
+        #contextMenu {
+            position: absolute;
+            background: #f0f0f0;
+            border: 1px solid #d0d0d0;
+            padding: 0px;
+            display: none;
+            z-index: 100;
+        }
+        #contextMenu div {
+            padding: 5px;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 2px solid #000000;
+        }
+        #contextMenu div:last-child {
+            border-bottom: none;
+        }
+        #contextMenu div:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+    <script src="https://webglfundamentals.org/webgl/resources/m4.js"></script>
+
+    <button id="applyButton" style="position: absolute; top: 5%; left: 50%; transform: translate(-105%, -50%); padding: 15px; background-color: rgba(255, 255, 255, 0.8); color: black; font-family: Arial, sans-serif; font-size: 16px; text-align: left;cursor:pointer;">Apply Windmill</button>
+    <button id="cancelButton" style="position: absolute; top: 5%; left: 50%; transform: translate(0%, -50%); padding: 15px; background-color: rgba(255, 255, 255, 0.8); color: black; font-family: Arial, sans-serif; font-size: 16px; text-align: left;cursor:pointer;">Cancel Windmill</button>
+    <div id="infoBox" style="position: absolute; top: 20%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: rgba(0, 0, 0, 0.8); color: white; font-family: Arial, sans-serif; font-size: 16px; text-align: left;"></div>
+    <!-- Question Flag -->
+    <div id="questionFlag" style="position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; background-color: blue; color: white; font-family: Arial, sans-serif; font-size: 16px; text-align: center; line-height: 20px; cursor: pointer;">?</div>
+    <!-- info box pause -->
+    <div id="infoBoxPause" style="position: absolute; top: 10px; left: 10px; padding: 10px; background-color: rgba(0, 0, 0, 0.8); color: white; font-family: Arial, sans-serif; font-size: 16px; text-align: center; line-height: 20px; "></div>
+    <!-- Guide -->
+    <div id="guide" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background-color: rgba(0, 0, 0, 0.8); color: white; font-family: Arial, sans-serif; font-size: 16px; text-align: left; display: none;">
+        <strong>Guide:</strong><br>
+        - Press 'P' to toggle camera movement<br>
+        - Left-click to place a windmill<br>
+        - ... (add more instructions if needed)
+        <br><br>
+        <em>Click anywhere to close this guide.</em>
+    </div>
+</body>
+
+</html>
